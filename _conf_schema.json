@@ -1,0 +1,52 @@
+{
+  "enabled": {
+    "description": "启用 Token 统计",
+    "type": "bool",
+    "default": true,
+    "hint": "关闭后插件不会收集或追加 Token 用量。"
+  },
+  "append_to_reply": {
+    "description": "追加到 LLM 回复",
+    "type": "bool",
+    "default": true,
+    "hint": "开启后会把 Token 用量追加到 LLM 回复末尾；关闭后不修改聊天回复。"
+  },
+  "command_toggle_enabled": {
+    "description": "允许命令临时切换",
+    "type": "bool",
+    "default": true,
+    "hint": "允许使用 /CacuToken 临时开启或关闭 Token 统计。配置页的启用开关关闭时，命令不能强制开启。"
+  },
+  "custom_commands": {
+    "description": "自定义切换指令",
+    "type": "list",
+    "default": [
+      "tc"
+    ],
+    "hint": "每行一个自定义指令，不需要写 /。例如填写 tc 后，发送 /tc 或 tc 都会切换 Token 统计。/CacuToken 会保留兼容。"
+  },
+  "manager_whitelist_enabled": {
+    "description": "启用插件管理员白名单",
+    "type": "bool",
+    "default": false,
+    "hint": "关闭时，AstrBot 全局管理员和普通用户都可以使用切换指令；开启后，只有 AstrBot 全局管理员或下方白名单里的用户 ID 可以管理本插件。"
+  },
+  "manager_whitelist": {
+    "description": "插件管理员白名单",
+    "type": "list",
+    "default": [],
+    "hint": "允许管理本插件的用户 ID 列表，参考 AstrBot 发言白名单填写用户 ID。AstrBot 全局管理员始终允许。"
+  },
+  "unauthorized_reply_enabled": {
+    "description": "无权限时回复提示",
+    "type": "bool",
+    "default": false,
+    "hint": "关闭后，非管理员或不在白名单内的用户发送切换指令时不会回复错误消息；开启后会回复无权限提示。"
+  },
+  "output_template": {
+    "description": "输出格式模板",
+    "type": "text",
+    "default": "\n\n(completion_tokens:{completion_tokens}, prompt_tokens:{prompt_tokens}, total_tokens:{total_tokens})",
+    "hint": "可用变量：{completion_tokens}、{prompt_tokens}、{total_tokens}。模板格式错误时会回退到默认格式。"
+  }
+}
